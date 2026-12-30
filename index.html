@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حركات: أقسام متحركة للمواقع العربية</title>
+    <meta name="description" content="أقسام متحركة مجانية لمواقع React، مصمّمة للعربية أولاً وتعمل بالإنجليزية أيضاً." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9281e'/%3E%3Cpath d='M8 20 24 12' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E" />
+    <script>
+      // Set language and theme before the first paint.
+      (() => {
+        const q = new URLSearchParams(location.search);
+        const el = document.documentElement;
+        if (q.get("lang") === "en") Object.assign(el, { lang: "en", dir: "ltr" });
+        const theme = q.get("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        el.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/demo/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@source "../registry";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #eef2f1;
+  --foreground: #13201d;
+  --primary: #c9281e;
+  --panel: #dfe6e4;
+  color-scheme: light;
+}
+.dark {
+  --background: #0e1715;
+  --foreground: #e6edeb;
+  --primary: #ff6a58;
+  --panel: #1a2623;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-panel: var(--panel);
+  --radius-lg: 0px;
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "Reem Kufi Variable", "IBM Plex Sans Arabic", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+::selection {
+  background: var(--primary);
+  color: var(--background);
+}
