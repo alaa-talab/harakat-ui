@@ -8,6 +8,7 @@
   --foreground: #13201d;
   --primary: #c9281e;
   --panel: #dfe6e4;
+  --poster-black: #13201d;
   color-scheme: light;
 }
 .dark {
@@ -15,6 +16,7 @@
   --foreground: #e6edeb;
   --primary: #ff6a58;
   --panel: #1a2623;
+  --poster-black: #30443e;
   color-scheme: dark;
 }
 
@@ -32,6 +34,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+.font-display {
+  word-spacing: 0.08em;
 }
 ::selection {
   background: var(--primary);

@@ -1,6 +1,6 @@
 # Harakat حركات
 
-Animated website sections for React and Tailwind, designed for Arabic first. They work in English too.
+Three animated website sections for React and Tailwind, designed for Arabic first. They work in English too. [بالعربية](#بالعربية)
 
 **[See it move](https://alaa-talab.github.io/harakat-ui/)** or [open the demo in English](https://alaa-talab.github.io/harakat-ui/?lang=en).
 
@@ -13,7 +13,7 @@ In Arabic, *harakat* means both "movements" and the small vowel marks around the
 | Section | What it does |
 | --- | --- |
 | [Marked headline](registry/marked-headline.tsx) | Words land, then their vowel marks are inked in, in reading order. CSS only. |
-| [Product strip](registry/product-strip.tsx) | A product row that scrolls in the reading direction, with prices in the reader's own number format. |
+| [Product strip](registry/product-strip.tsx) | A product row that scrolls in the reading direction, with prices in the number format you choose. |
 | [Reviews](registry/reviews.tsx) | Pick a name and that review fills in word by word. Nothing moves by itself. |
 
 ![The product strip with Arabic letter posters](docs/strip.png)
@@ -41,15 +41,9 @@ import { MarkedHeadline } from "@/components/harakat/marked-headline";
 
 The marks use your `--primary` colour. Change it with `markColor="crimson"`. Reviews also uses the `primary` colour from your Tailwind theme, which shadcn/ui projects already have.
 
-## What the kit takes care of
+## Notes
 
-- **Joined letters.** Words move whole, so Arabic letters never come apart.
-- **Reading direction.** Everything follows the `dir` of the page.
-- **Reduced motion.** Animations stop for people who ask their device for less movement.
-- **Keyboard and screen readers.** Every control works without a mouse.
-- **No JavaScript, no problem.** The content is in the page before any script runs.
-
-## Good to know
+Words move whole, so Arabic letters stay joined. Everything follows the page's `dir`, works from the keyboard, and stops for people who ask their device for less movement. The content is in the HTML before any script runs.
 
 - Pick a font that includes vowel marks. The demo uses [Reem Kufi](https://github.com/aliftype/reem-kufi).
 - The headline draws each word twice, so a semi-transparent text colour will show both layers.

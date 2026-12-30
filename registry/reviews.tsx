@@ -5,7 +5,7 @@ import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useSt
 /**
  * Reviews
  * Pick a name and that person's review fills in word by word, in reading order.
- * Nothing moves on its own: the reader chooses, so there is no carousel to chase.
+ * Nothing autoplays.
  */
 
 const css = `

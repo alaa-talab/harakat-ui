@@ -16,6 +16,7 @@ import { copy, type Lang, products, reviews } from "./content";
 const root = document.documentElement;
 const wrap = "mx-auto max-w-[1400px] px-4 md:px-10";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2";
+const install = "npx shadcn@latest add https://alaa-talab.github.io/harakat-ui/r/marked-headline.json";
 const usage = `import { MarkedHeadline } from "@/components/harakat/marked-headline";
 
 export default function Page() {
@@ -60,15 +61,15 @@ function App() {
       </header>
 
       <main>
-        <section className={`${wrap} flex min-h-[calc(100dvh-4rem)] flex-col justify-center pb-16`}>
+        <section className={`${wrap} flex min-h-[calc(84dvh-4rem)] flex-col justify-center py-10`}>
           <MarkedHeadline
             key={`${lang}-${run}`}
             text={t.headline}
-            className="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[1.25]! rtl:text-[clamp(3.75rem,13vw,11.5rem)] rtl:leading-[1.35]!"
+            className="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[1.25]! rtl:text-[21vw] md:rtl:text-[clamp(3.75rem,13vw,11.5rem)] rtl:leading-[1.35]!"
           />
-          <p className="mt-6 max-w-[42ch] text-xl leading-relaxed md:text-2xl md:leading-relaxed">{t.intro}</p>
+          <p className="mt-6 max-w-[42ch] text-xl leading-relaxed text-balance md:text-2xl md:leading-relaxed">{t.intro}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <CopyButton code={headlineCode} t={t} primary />
+            <CopyButton code={headlineCode} label={t.copyHeadline} t={t} primary />
             <button
               type="button"
               className={`h-12 cursor-pointer border border-current px-6 font-semibold transition-transform active:scale-[.98] ${focus}`}
@@ -79,9 +80,9 @@ function App() {
           </div>
         </section>
 
-        <section className="overflow-hidden py-20 md:py-28">
+        <section className="overflow-hidden pt-14 pb-20 md:pt-16 md:pb-28">
           <Intro title={t.strip} text={t.stripText}>
-            <CopyButton code={stripCode} t={t} />
+            <CopyButton code={stripCode} label={t.copyStrip} t={t} />
           </Intro>
           <ProductStrip
             key={lang}
@@ -96,7 +97,7 @@ function App() {
 
         <section className="bg-panel py-20 md:py-28">
           <Intro title={t.reviews} text={t.reviewsText}>
-            <CopyButton code={reviewsCode} t={t} />
+            <CopyButton code={reviewsCode} label={t.copyReviews} t={t} />
           </Intro>
           <div className={`${wrap} mt-14`}>
             <Reviews key={lang} reviews={reviews[lang]} label={t.reviewsLabel} />
@@ -108,14 +109,18 @@ function App() {
             <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">{t.use}</h2>
             <p className="mt-5 max-w-[48ch] text-lg leading-relaxed">{t.useText}</p>
           </div>
-          <pre dir="ltr" tabIndex={0} className="overflow-x-auto border border-current/20 p-6 text-sm leading-7">
-            <code>{usage}</code>
-          </pre>
+          <div className="grid gap-4">
+            {[install, usage].map((code) => (
+              <pre key={code} dir="ltr" className="border border-current/20 p-5 text-sm leading-7 wrap-anywhere whitespace-pre-wrap md:p-6">
+                <code>{code}</code>
+              </pre>
+            ))}
+          </div>
         </section>
       </main>
 
-      <footer className={`${wrap} border-t border-current/20 py-8`}>
-        <p>{t.footer}</p>
+      <footer className={wrap}>
+        <p className="border-t border-current/20 py-8">{t.footer}</p>
       </footer>
     </>
   );
@@ -123,15 +128,17 @@ function App() {
 
 function Intro({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
-    <div className={wrap}>
-      <h2 className="max-w-[22ch] font-display text-4xl font-bold leading-tight text-balance md:text-6xl md:leading-tight">{title}</h2>
-      <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">{text}</p>
-      <div className="mt-6">{children}</div>
+    <div className={`${wrap} md:flex md:items-end md:justify-between md:gap-10`}>
+      <div>
+        <h2 className="max-w-[22ch] font-display text-4xl font-bold leading-tight text-balance md:text-6xl md:leading-tight">{title}</h2>
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-pretty">{text}</p>
+      </div>
+      <div className="mt-6 shrink-0">{children}</div>
     </div>
   );
 }
 
-function CopyButton({ code, t, primary }: { code: string; t: (typeof copy)[Lang]; primary?: boolean }) {
+function CopyButton({ code, label, t, primary }: { code: string; label: string; t: (typeof copy)[Lang]; primary?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   useEffect(() => {
     if (state === "idle") return;
@@ -149,9 +156,13 @@ function CopyButton({ code, t, primary }: { code: string; t: (typeof copy)[Lang]
     <button
       type="button"
       onClick={onClick}
-      className={`h-12 min-w-36 cursor-pointer px-6 font-semibold transition-transform active:scale-[.98] ${focus} ${primary ? "bg-primary text-background" : "bg-foreground text-background"}`}
+      className={`h-12 cursor-pointer px-6 font-semibold transition-transform active:scale-[.98] ${focus} ${primary ? "bg-primary text-background" : "bg-foreground text-background"}`}
     >
-      <span aria-live="polite">{state === "idle" ? t.copyCode : t[state]}</span>
+      {/* Both labels share one cell, so the button keeps its width. */}
+      <span className="grid *:col-start-1 *:row-start-1">
+        <span className={state === "idle" ? "" : "invisible"}>{label}</span>
+        <span aria-live="polite">{state !== "idle" && t[state]}</span>
+      </span>
     </button>
   );
 }
