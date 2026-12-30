@@ -4,6 +4,9 @@
   "private": true,
   "description": "Animated website sections for React and Tailwind, designed for Arabic first.",
   "license": "MIT",
+  "homepage": "https://alaa-talab.github.io/harakat-ui/",
+  "repository": "github:alaa-talab/harakat-ui",
+  "packageManager": "pnpm@10.28.2",
   "type": "module",
   "scripts": {
     "dev": "vite",

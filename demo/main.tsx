@@ -41,7 +41,7 @@ function App() {
     <>
       <header className={`${wrap} flex h-16 items-center justify-between`}>
         <span className="font-display text-2xl font-bold">{t.brand}</span>
-        <nav className="flex gap-6 font-medium">
+        <nav className="flex gap-4 font-medium sm:gap-6">
           <button type="button" className={`cursor-pointer hover:text-primary ${focus}`} onClick={() => setDark(!dark)}>
             {dark ? t.light : t.dark}
           </button>
@@ -53,6 +53,9 @@ function App() {
           >
             {t.otherLang}
           </button>
+          <a href="https://github.com/alaa-talab/harakat-ui" lang="en" className={`hover:text-primary ${focus}`}>
+            GitHub
+          </a>
         </nav>
       </header>
 
