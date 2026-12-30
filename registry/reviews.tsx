@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 /**
  * Reviews
@@ -20,7 +20,8 @@ export interface Review {
   id: string;
   quote: string;
   name: string;
-  role?: string;
+  /** Text, or text with an icon. */
+  role?: ReactNode;
 }
 
 export interface ReviewsProps {

@@ -1,3 +1,4 @@
+import { Armchair, ChalkboardTeacher, Coffee, type Icon } from "@phosphor-icons/react";
 import type { Product } from "../registry/product-strip";
 import type { Review } from "../registry/reviews";
 
@@ -32,16 +33,23 @@ export const products = (lang: Lang): Product[] =>
     ),
   }));
 
+const role = (Icon: Icon, text: string) => (
+  <span className="mt-1 flex items-center gap-2">
+    <Icon size={20} aria-hidden="true" />
+    {text}
+  </span>
+);
+
 export const reviews: Record<Lang, Review[]> = {
   ar: [
-    { id: "1", name: "ليان الخطيب", role: "مصممة داخلية", quote: "علّقت ملصق الضاد في المدخل، وصار الضيوف يقرؤونه قبل أن يسلّموا." },
-    { id: "2", name: "سند المجالي", role: "صاحب مقهى", quote: "طلبت ستة ملصقات للمقهى، والألوان على الجدار أجمل من الصور." },
-    { id: "3", name: "هبة عبيدات", role: "معلمة صف أول", quote: "صار طلابي يتسابقون إلى قراءة الحروف قبل أن يبدأ الدرس." },
+    { id: "1", name: "ليان الخطيب", role: role(Armchair, "مصممة داخلية"), quote: "علّقت ملصق الضاد في المدخل، وصار الضيوف يقرؤونه قبل أن يسلّموا." },
+    { id: "2", name: "سند المجالي", role: role(Coffee, "صاحب مقهى"), quote: "طلبت ستة ملصقات للمقهى، والألوان على الجدار أجمل من الصور." },
+    { id: "3", name: "هبة عبيدات", role: role(ChalkboardTeacher, "معلمة صف أول"), quote: "صار طلابي يتسابقون إلى قراءة الحروف قبل أن يبدأ الدرس." },
   ],
   en: [
-    { id: "1", name: "Layan Al-Khatib", role: "Interior designer", quote: "The Daad poster hangs in my hallway. Guests read it before they say hello." },
-    { id: "2", name: "Sanad Al-Majali", role: "Cafe owner", quote: "I ordered six posters for the cafe. The colours look better on the wall than in the photos." },
-    { id: "3", name: "Hiba Obeidat", role: "First grade teacher", quote: "My students now race to read the letters before the lesson begins." },
+    { id: "1", name: "Layan Al-Khatib", role: role(Armchair, "Interior designer"), quote: "The Daad poster hangs in my hallway. Guests read it before they say hello." },
+    { id: "2", name: "Sanad Al-Majali", role: role(Coffee, "Cafe owner"), quote: "I ordered six posters for the cafe. The colours look better on the wall than in the photos." },
+    { id: "3", name: "Hiba Obeidat", role: role(ChalkboardTeacher, "First grade teacher"), quote: "My students now race to read the letters before the lesson begins." },
   ],
 };
 
@@ -55,6 +63,7 @@ export const copy = {
     copyHeadline: "انسخ كود العنوان",
     copyStrip: "انسخ كود الشريط",
     copyReviews: "انسخ كود الآراء",
+    copy: "انسخ",
     copied: "نُسخ",
     failed: "تعذّر النسخ",
     otherLang: "English",
@@ -81,6 +90,7 @@ export const copy = {
     copyHeadline: "Copy headline code",
     copyStrip: "Copy strip code",
     copyReviews: "Copy reviews code",
+    copy: "Copy",
     copied: "Copied",
     failed: "Could not copy",
     otherLang: "العربية",
